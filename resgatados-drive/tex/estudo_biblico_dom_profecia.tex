@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.1cm, right=2.1cm, headheight=22pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{charter}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{0.7em}{0.3em}
+\usepackage{fancyhdr}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do=\do&\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+% --- Definição de Cores Profissionais ---
+\definecolor{primary}{RGB}{27, 54, 93}        % Azul Marinho Clássico / Bíblico
+\definecolor{secondary}{RGB}{74, 85, 104}     % Cinza Ardósia
+\definecolor{accent}{RGB}{180, 83, 9}         % Ocre / Dourado Teológico
+\definecolor{bglight}{RGB}{248, 250, 252}     % Fundo Neutro Claro
+\definecolor{tableheader}{RGB}{237, 242, 247} % Fundo de Cabeçalho
+\definecolor{rulecolor}{RGB}{203, 213, 225}   % Linha Divisória Sutil
+
+% --- Mapeamento de Caracteres Unicode para Citação Grega em pdfLaTeX ---
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{1F21}{\ensuremath{\dot{\eta}}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{1F70}{\ensuremath{\grave{\alpha}}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C5}{\ensuremath{\upsilon}}
+\DeclareUnicodeCharacter{03AF}{\ensuremath{\acute{\iota}}}
+\DeclareUnicodeCharacter{1F38}{\ensuremath{\text{I}}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03BF}{\ensuremath{\mathrm{o}}}
+\DeclareUnicodeCharacter{1FE6}{\ensuremath{\tilde{\upsilon}}}
+\DeclareUnicodeCharacter{1F10}{\ensuremath{\acute{\epsilon}}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{1F78}{\ensuremath{\grave{\mathrm{o}}}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{1FC6}{\ensuremath{\tilde{\eta}}}
+\DeclareUnicodeCharacter{03C2}{\ensuremath{\varsigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+
+% --- Configuração de Cabeçalhos e Rodapés ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{secondary}{\textit{Estudo Bíblico: O Dom de Profecia e a Luz que Aponta para a Bíblia}}}
+\fancyhead[R]{\small\textcolor{secondary}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Configuração de Títulos ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary}}{\thesection.}{0.8em}{}[\color{primary}\titlerule]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{primary}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{secondary}}{\thesubsubsection}{0.8em}{}
+
+% --- Formatação de Listas ---
+\setlist[itemize]{leftmargin=1.8em, itemsep=0.15em, topsep=0.15em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.15em, topsep=0.15em, parsep=0pt}
+
+% --- Ambientes para Citações Bíblicas e Documentais ---
+\newenvironment{biblequote}{%
+  \def\FrameCommand{{\color{primary}\vrule width 3pt}\hspace{10pt}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent\ignorespaces\itshape
+}{%
+  \endMakeFramed
+}
+
+\newenvironment{officialquote}{%
+  \def\FrameCommand{{\color{accent}\vrule width 3pt}\hspace{10pt}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent\ignorespaces
+}{%
+  \endMakeFramed
+}
+
+% --- Tipos de Coluna para Tabelas ---
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.35}
+
+\begin{document}
+
+% --- Cabeçalho do Estudo ---
+\begin{center}
+  {\Huge\textbf{\color{primary}ESTUDO BÍBLICO COMPLETO}}\\[0.4em]
+  {\Large\textbf{\color{secondary}O Dom de Profecia e a Luz que Aponta para a Bíblia}}\\[1.2em]
+  \textcolor{rulecolor}{\rule{0.7\textwidth}{1pt}}
+\end{center}
+\vspace{0.5em}
+
+\section*{PARTE 1: O Fundamento Bíblico e a Chave Profética}
+\addcontentsline{toc}{section}{PARTE 1: O Fundamento Bíblico e a Chave Profética}
+
+\subsection*{1. O Que É um Profeta e Por Que Deus Fala Através Deles?}
+Na linguagem bíblica, o profeta não é um mero ``adivinho do futuro''. A palavra hebraica (\textit{nabí}) e a grega (\textit{prophetes}) significam um porta-voz autorizado de Deus --- alguém chamado para transmitir a mensagem do Criador quando o pecado interrompeu a comunicação direta face a face (Isaías 59:2).
+
+\begin{itemize}
+    \item \textbf{Deus não age sem avisar Seus servos:}
+    \begin{biblequote}
+    ``Certamente o Senhor Deus não fará coisa alguma, sem ter revelado o seu segredo aos seus servos, os profetas.'' --- Amós 3:7
+    \end{biblequote}
+
+    \item \textbf{Como a revelação chega:}
+    \begin{biblequote}
+    ``Se entre vós houver profeta, eu, o Senhor, a ele me farei conhecer em visão; em sonhos falarei com ele.'' --- Números 12:6
+    \end{biblequote}
+
+    \item \textbf{O objetivo contínuo dos dons na igreja:}
+    \begin{biblequote}
+    ``E ele mesmo deu uns para apóstolos, e outros para profetas [...] para o aperfeiçoamento dos santos, para a obra do ministério, para edificação do corpo de Cristo; até que todos cheguemos à unidade da fé...'' --- Efésios 4:11-13
+    \end{biblequote}
+    \textit{Insight essencial:} Quando os membros empregam esses dons espirituais como fiéis despenseiros da multiforme graça de Deus, a igreja é protegida da influência destrutiva de falsas doutrinas, cresce com o crescimento que procede de Deus e é edificada na fé e no amor.
+\end{itemize}
+
+\subsection*{2. O Dom de Profecia no Fim dos Tempos}
+A Bíblia desmente a ideia de que o dom profético ficou restrito ao passado bíblico. O Novo Testamento garante que ele estaria ativo até a volta de Jesus.
+
+\begin{itemize}
+    \item \textbf{A promessa para os últimos dias:}
+    \begin{biblequote}
+    ``E há de ser que, nos últimos dias, diz Deus, derramarei do meu Espírito sobre toda a carne; e os vossos filhos e as vossas filhas profetizarão, os vossos jovens terão visões, e os vossos velhos sonharão sonhos.'' --- Joel 2:28 / Atos 2:17
+    \end{biblequote}
+
+    \item \textbf{A marca do remanescente escatológico:}
+    \begin{biblequote}
+    ``O dragão irou-se contra a mulher e foi travar guerra contra o restante da sua descendência, os que guardam os mandamentos de Deus e têm o testemunho de Jesus.'' --- Apocalipse 12:17
+    \end{biblequote}
+\end{itemize}
+
+\subsection*{3. A Chave de Tudo: Apocalipse 19:10 e o ``Espírito de Profecia''}
+\begin{biblequote}
+``Prostrei-me aos seus pés para adorá-lo, mas ele me disse: 'Vê, não faças isso; sou conservo teu e de teus irmãos que têm o testemunho de Jesus; adora a Deus; porque o testemunho de Jesus é o espírito de profecia'.'' --- Apocalipse 19:10
+\end{biblequote}
+
+Este versículo é a espinha dorsal da compreensão profética para o tempo do fim. Por que ele tem tanto peso?
+
+\subsubsection*{A. O Idioma Original (Grego do Novo Testamento)}
+Embora o Antigo Testamento tenha sido escrito em hebraico e aramaico, o livro de Apocalipse foi escrito em grego koiné. A expressão original é:
+\begin{center}
+«ἡ γὰρ μαρτυρία Ἰησοῦ ἐστιν τὸ πνεῦμα τῆς προφητείας»\\
+\textit{(hē gar martyria Iēsou estin to pneuma tēs prophēteias)}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{O que significa ``Testemunho de Jesus'' (\textit{martyria Iēsou})?}
+\end{itemize}
+Na gramática grega, essa construção pode ser um genitivo objetivo (o testemunho que nós damos a respeito de Jesus) ou um genitivo subjetivo (o testemunho que o próprio Jesus dá e envia aos homens).
+
+Em todo o livro de Apocalipse, a regra gramatical dominante é o genitivo subjetivo: o livro começa declarando que esta é a ``Revelação de Jesus Cristo, a qual Deus Lhe deu [...] e pelo Seu anjo enviou e notificou a Seu servo João, o qual testificou da palavra de Deus e do testemunho de Jesus Cristo'' (Apocalipse 1:1-2). Ou seja, é a voz de Jesus falando através de mensageiros inspirados.
+
+\subsubsection*{B. A Raiz Hebraica da Expressão (\textit{Ruach Ha-Nevu'ah})}
+Embora o texto esteja em grego, o autor (João) pensava com uma mente moldada pelas Escrituras hebraicas e pelos Targuns (traduções e paráfrases judaicas aramaicas do Antigo Testamento). Nos escritos judaicos da época, a frase ``Espírito de Profecia'' (\textit{Ruach Ha-Nevu'ah}) era uma expressão técnica padronizada para se referir ao Espírito Santo quando Ele concede visões e inspira os profetas. Ter o ``Espírito de Profecia'' significa ter o Espírito Santo atuando por meio do dom profético.
+
+\subsubsection*{C. O Paralelo Bíblico Irrefutável (Apocalipse 19:10 vs. Apocalipse 22:8-9)}
+A própria Bíblia interpreta a expressão através de uma repetição intencional de cena pelo apóstolo João:
+
+\vspace{0.6em}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\hsize=0.5\hsize}Y | >{\hsize=0.5\hsize}Y@{}}
+\toprule
+\textbf{\color{primary}Apocalipse 19:10} & \textbf{\color{primary}Apocalipse 22:8-9} \\
+\midrule
+João se prostra para adorar o anjo. & João se prostra para adorar o anjo novamente. \\
+\midrule
+O anjo adverte: \textit{``Não faças isso; sou conservo teu e de teus irmãos que têm o testemunho de Jesus...''} & O anjo adverte: \textit{``Não faças isso; sou conservo teu e de teus irmãos, os profetas...''} \\
+\bottomrule
+\end{tabularx}
+\vspace{0.5em}
+
+\noindent\textbf{\color{primary}Conclusão bíblica e exegética:}
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Aposição Sintática e Paralelismo Canônico Irrefutável:} 
+    Ao analisarmos a estrutura textual no grego koiné, percebemos que o apóstolo João foi colocado exatamente na mesma situação dramática em dois momentos cruciais do livro (Apocalipse 19:10 e 22:8-9). Em ambas as passagens, João se prostra e recebe do anjo a mesmíssima admoestação, com uma substituição intencional e reveladora:
+    \begin{itemize}
+        \item No capítulo 19:10, o anjo diz ser conservo de João e \textit{«tōn adelphōn sou tōn echontōn tēn martyrian Iēsou»} (``de teus irmãos que têm o testemunho de Jesus'');
+        \item No capítulo 22:9, o mesmo anjo declara ser conservo de João e \textit{«tōn adelphōn sou tōn prophētōn»} (``de teus irmãos, os profetas'').
+    \end{itemize}
+    Na hermenêutica bíblica e nas regras da gramática grega, essa substituição constitui um \textbf{paralelismo sinonímico exato por aposição}. O anjo iguala as duas expressões de forma direta: os ``irmãos que têm o testemunho de Jesus'' são categoricamente ``os profetas''. Portanto, o texto sagrado descarta qualquer interpretação genérica: ter o testemunho de Jesus não é simplesmente um crente expressar sua fé pessoal em Cristo, mas sim pertencer à linhagem de mensageiros aos quais Jesus confia a proclamação profética inspirada pelo Espírito Santo.
+
+    \item \textbf{A Conexão com a Identidade do Remanescente (Apocalipse 12:17):}
+    Essa chave exegética ilumina com total clareza a descrição da igreja do tempo do fim em Apocalipse 12:17. O dragão (Satanás) move guerra enfurecida contra o ``restante da sua descendência'' (o remanescente escatológico), o qual possui duas credenciais bíblicas inseparáveis:
+    \begin{enumerate}[label=\arabic*.]
+        \item \textbf{Guardam os mandamentos de Deus:} Fidelidade irrestrita à lei moral do Criador, incluindo o selo do sábado do quarto mandamento;
+        \item \textbf{Têm o testemunho de Jesus:} A posse e a manifestação viva do dom profético ativo em seu seio.
+    \end{enumerate}
+    Se o dragão guerreia contra esse povo específico antes do retorno visível de Cristo, esse povo precisa, obrigatoriamente, manifestar a presença do dom profético genuíno operando em sua trajetória histórica.
+
+    \item \textbf{A Refutação Decisiva do Cessacionismo:}
+    Essa constatação desmantela de forma irrefutável a tese do cessacionismo (o ensino de que os dons espirituais e as visões proféticas teriam desaparecido irrevogavelmente com o fechamento do cânon do Novo Testamento). A profecia bíblica não coloca o dom profético como um fóssil exclusivo da antiguidade apostólica, mas sim como uma \textbf{marca distintiva e ativa nos momentos finais da história da Terra}. Rejeitar a possibilidade da manifestação profética contemporânea é anular o próprio testemunho de Apocalipse 12:17 e 19:10, que exige a presença do ``espírito de profecia'' como salvaguarda e guia do povo de Deus em sua última batalha contra o engano.
+\end{enumerate}
+
+\subsection*{4. Como Avaliar um Profeta: Os Quatro Testes Bíblicos}
+A Bíblia adverte em 1 Tessalonicenses 5:20-21: \textit{``Não desprezeis as profecias; julgai todas as coisas, retende o que é bom.''} Para não ser enganado por falsos profetas, Deus estabeleceu testes seguros nas Escrituras:
+
+\begin{enumerate}
+    \item \textbf{Fidelidade Integral às Escrituras (A Bíblia acima de tudo):}
+    \begin{biblequote}
+    ``À lei e ao testemunho! Se eles não falarem segundo esta palavra, é porque não há luz neles.'' --- Isaías 8:20
+    \end{biblequote}
+
+    \item \textbf{Reconhecimento da Encarnação Plena e Divindade de Cristo:}
+    \begin{biblequote}
+    ``Nisto conhecereis o Espírito de Deus: todo espírito que confessa que Jesus Cristo veio em carne é de Deus.'' --- 1 João 4:2
+    \end{biblequote}
+
+    \item \textbf{Os Frutos na Vida, Obra e Mensagem:}
+    \begin{biblequote}
+    ``Pelos seus frutos os conhecereis. Colhem-se, porventura, uvas dos espinheiros ou figos dos abrolhos?'' --- Mateus 7:16, 20
+    \end{biblequote}
+
+    \item \textbf{Cumprimento das Predições:}
+    \begin{biblequote}
+    ``Quando o tal profeta falar em nome do Senhor, e tal palavra se não cumprir, nem suceder assim, esta é palavra que o Senhor não falou...'' --- Deuteronômio 18:22
+    \end{biblequote}
+    \textit{(Lembrando que advertências como a de Jonas em Nínive são condicionais ao arrependimento --- Jeremias 18:7-10).}
+\end{enumerate}
+
+\vspace{1em}
+\section*{PARTE 2: A Prática, a Ciência, as Polêmicas e o Grande Comparativo}
+\addcontentsline{toc}{section}{PARTE 2: A Prática, a Ciência, as Polêmicas e o Grande Comparativo}
+
+\subsection*{5. Ellen G. White: A Luz Menor, Seus Frutos e a Ciência}
+\textbf{Síntese Histórica e Biográfica:}\\
+Ellen Gould Harmon nasceu em 1827 em Portland, Maine (EUA), em um piedoso lar metodista, aceitando a Jesus como Salvador na adolescência. No início da década de 1840, uniu-se ao movimento milerita do Segundo Advento. Em dezembro de 1844, aos 17 anos, teve sua primeira visão, iniciando de forma relutante um ministério profético de 70 anos até sua morte em 1915. Em 1846, casou-se com o pastor Tiago White e, com outros pioneiros, fundou a Igreja Adventista do Sétimo Dia.
+
+Apesar de ter sofrido aos nove anos um grave acidente que interrompeu sua escolaridade (completando apenas três anos de instrução formal primária), produziu mais de 100 mil páginas manuscritas sobre teologia bíblica, saúde, educação, organização eclesiástica, família e missão. Hoje, é reconhecida pelo \textit{Smithsonian Institution} e pela \textit{Library of Congress} como a escritora mais traduzida da história da literatura mundial e a autora norte-americana mais traduzida de todos os tempos. (Fonte: \textit{Biblical Research Institute} - BRI).
+
+\subsubsection*{A. A Definição de Autoridade: O Princípio da Luz Menor}
+Ellen White não é considerada uma deusa, uma fonte de doutrina independente, nem uma adição ao cânon sagrado. Para os adventistas, a Bíblia é a única e suficiente regra de fé e prática (\textit{Sola Scriptura}).
+
+\begin{biblequote}
+``Pouca atenção é dada à Bíblia, e o Senhor deu uma luz menor para guiar homens e mulheres à luz maior.''\\
+--- Ellen G. White, \textit{The Review and Herald}, 20 de janeiro de 1903 (\textit{O Colportor-Evangelista}, p. 125)
+\end{biblequote}
+
+A ``luz menor'' (como a Lua) não tem brilho próprio nem compete com a ``luz maior'' (o Sol, a Palavra de Deus); sua função é apenas refletir o Sol e apontar os viajantes de volta para ele.
+
+\textbf{Profetas Não Canônicos e a Autoridade Secundária:}\\
+A própria Bíblia ensina que nem todo profeta verdadeiro escreveu livros que entraram no cânon sagrado. Figuras autênticas e cheias do Espírito Santo como Enoque, Gade, Natã, a profetisa Hulda e o próprio João Batista (chamado por Jesus de o maior dos profetas) exerceram ministérios legítimos e autorizados por Deus para orientar Seu povo em épocas críticas, sem jamais terem escrito qualquer porção dos 66 livros bíblicos. Da mesma forma, os adventistas compreendem que Ellen White exerceu um ministério profético genuíno para conduzir a igreja remanescente no tempo do fim, sendo sua autoridade estritamente secundária e subordinada às Sagradas Escrituras.
+
+\subsubsection*{B. Escritos Confirmados pela Ciência Moderna}
+Em uma época em que médicos recomendavam fumar para problemas pulmonares e não lavavam as mãos antes de cirurgias, Ellen White escreveu declarações de saúde avançadas para o seu tempo:
+
+\begin{enumerate}
+    \item \textbf{O Tabaco como Veneno Mortal (1864):}
+    \begin{itemize}
+        \item \textit{O que ela escreveu:} Em \textit{Spiritual Gifts}, vol. 4a, p. 128, ela afirmou que o fumo é ``um veneno da mais enganadora e maligna espécie, afetando o cérebro e o corpo todo com efeitos lentos e difíceis de erradicar''.
+        \item \textit{O que a ciência comprovou:} Somente em 1964 (um século depois), o relatório oficial do Surgeon General dos EUA confirmou formalmente a relação direta entre o tabagismo e o câncer de pulmão e doenças cardiovasculares.
+    \end{itemize}
+
+    \item \textbf{Epigenética e Influência Pré-Natal (1905):}
+    \begin{itemize}
+        \item \textit{O que ela escreveu:} Em \textit{A Ciência do Bom Viver}, p. 372-373, afirmou que o estado emocional, a alimentação e o estresse da mãe durante a gestação alteram o temperamento, a saúde física e as tendências genéticas do bebê.
+        \item \textit{O que a ciência comprovou:} A ciência da epigenética, consolidada no século XXI, comprova que fatores ambientais e psicológicos maternos ligam e desligam genes no feto em desenvolvimento.
+    \end{itemize}
+
+    \item \textbf{Gorduras Animais, Açúcar e Doenças Modernas:}
+    \begin{itemize}
+        \item Décadas antes dos estudos modernos sobre colesterol LDL, triglicerídeos e diabetes tipo 2, ela advertiu contra o consumo abusivo de açúcar refinado e gordura animal saturada, descrevendo que eles obstruíam a corrente sanguínea e enfraqueciam as faculdades mentais.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{C. Previsões Cumpridas e Previsões Futuras}
+\begin{itemize}
+    \item \textbf{O Crescimento do Espiritismo Moderno:} Advertiu que o ocultismo e o espiritismo deixariam de ser práticas marginais e entrariam nos grandes círculos científicos e religiosos sob capas de espiritualidade e bem-estar (cumprido no movimento New Age e neiespiritualismo).
+    \item \textbf{Destruição em Grandes Metrópoles:} Descreveu visões de grandes edifícios colapsando de forma repentina e cidades enfrentando calamidades avassaladoras causadas por fogo e convulsões sociais.
+    \item \textbf{Previsões Futuras (Ainda não consumadas):} A união entre protestantismo apóstata, catolicismo e poder civil nos Estados Unidos para imposição de uma lei dominical mundial, culminando em boicotes econômicos e perseguição descritos em Apocalipse 13.
+\end{itemize}
+
+\subsubsection*{D. Enfrentando Pontos Polêmicos com Transparência}
+Críticos e pessoas de fora frequentemente utilizam frases soltas para descredibilizar Ellen White. Um estudo maduro deve responder a isso:
+
+\begin{enumerate}
+    \item \textbf{A Polêmica da ``Amalgamação'' (1864):}
+    \begin{itemize}
+        \item \textit{A acusação:} Críticos dizem que ela teria afirmado que seres humanos cruzaram com animais gerando certas raças.
+        \item \textit{O contexto real:} Em \textit{Spiritual Gifts}, vol. 3, ela fala do pecado de amalgamação antes e depois do dilúvio. Pesquisadores e historiadores da igreja (como Francis D. Nichol em \textit{Ellen G. White and Her Critics}) demonstram que ela usava ``amalgamação'' em dois sentidos distintos da época: (1) o casamento ilícito entre linhagens espirituais (os filhos piedosos de Sete misturando-se com os rebeldes de Caim, que a Bíblia chama de corrupção total da carne em Gênesis 6); e (2) manipulações e cruzamentos degenerativos de espécies de animais e plantas fora da ordem da criação divina. Ela jamais ensinou que homens cruzaram com animais.
+    \end{itemize}
+
+    \item \textbf{A ``Porta Fechada'' (1844-1845):}
+    \begin{itemize}
+        \item \textit{A acusação:} Dizem que ela acreditava que ninguém mais poderia se salvar após 22 de outubro de 1844.
+        \item \textit{O contexto real:} Imediatamente após o Grande Desapontamento, os pioneiros mileritas achavam que a graça havia se encerrado. Conforme Deus concedeu visões a Ellen White e os pioneiros aprofundaram o estudo bíblico sobre o Santuário Celestial, ficou claro que não se tratava da porta da graça universal se fechando, mas sim da transição do ministério de Cristo do Lugar Santo para o Lugar Santíssimo no céu. Ela mesma logo passou a evangelizar ativamente os não crentes.
+    \end{itemize}
+
+    \item \textbf{Uso de Fontes Históricas e o Suposto ``Plágio'':}
+    \begin{itemize}
+        \item \textit{A acusação:} Críticos alegam que ela copiou textos de historiadores em obras como \textit{O Grande Conflito}.
+        \item \textit{A resposta:} A inspiração profética bíblica não é um ditado mecânico em que o profeta fica em transe sem usar a própria mente. Autores bíblicos usaram fontes e pesquisas históricas (Lucas 1:1-4 relata que fez pesquisas investigativas; Paulo cita poetas pagãos em Atos 17:28 e Tito 1:12; livros do AT citam ``O Livro dos Justos'' e ``As Crônicas dos Reis''). Ellen White utilizou historiadores reconhecidos (como D'Aubigné) para descrever eventos da Reforma que ela já havia visto em visão panorâmica.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{E. O Posicionamento Oficial da Igreja Adventista do Sétimo Dia}
+Para compreender com exatidão e sem distorções a relação entre a denominação e Ellen White, é indispensável analisar as declarações oficiais votadas pelo corpo eclesiástico mundial:
+
+\begin{enumerate}
+    \item \textbf{Crença Fundamental nº 18 da IASD (``O Dom de Profecia''):}
+    \begin{officialquote}
+    \small
+    ``As Escrituras testificam que um dos dons do Espírito Santo é a profecia. Esse dom é uma característica distintiva da igreja remanescente e, nós cremos, foi manifestado no ministério de Ellen G. White. Seus escritos falam com autoridade profética e provêm conforto, orientação, instrução e correção para a igreja. Eles também tornam claro que a Bíblia é a norma pela qual todo ensino e experiência devem ser testados.''\\
+    --- \textit{Declaração Oficial das 28 Crenças Fundamentais da Associação Geral dos Adventistas do Sétimo Dia}.
+    \end{officialquote}
+
+    \item \textbf{Declaração Oficial da Associação Geral (Conselho Anual de 1982):}\\
+    \textit{Afirmações e Negações Concernentes aos Escritos de Ellen G. White (White Estate / Associação Geral):}
+    \begin{officialquote}
+    \small
+    \textbf{10 Afirmações Oficiais:}
+    \begin{enumerate}[label=\arabic*., leftmargin=1.4em, itemsep=0.1em, topsep=0.15em]
+        \item Cremos que as Escrituras são a Palavra de Deus divinamente revelada e inspirada pelo Espírito Santo.
+        \item Cremos que o cânon das Escrituras é composto unicamente pelos sessenta e seis livros do Antigo e Novo Testamentos.
+        \item Cremos que as Escrituras são o fundamento da fé e a autoridade final em todas as questões de doutrina e prática.
+        \item Cremos que as Escrituras são a Palavra de Deus expressa em linguagem humana.
+        \item Cremos que as Escrituras ensinam que o dom de profecia se manifestaria na igreja cristã após os tempos do Novo Testamento.
+        \item Cremos que o ministério e os escritos de Ellen White foram uma manifestação genuína do dom de profecia.
+        \item Cremos que Ellen White foi inspirada pelo Espírito Santo e que seus escritos têm autoridade e aplicação, especialmente para os adventistas do sétimo dia.
+        \item Cremos que os propósitos de seus escritos incluem a orientação na compreensão das Escrituras e a aplicação de seus ensinos, com urgência profética, à vida moral e espiritual.
+        \item Cremos que a aceitação do dom profético de Ellen White é importante para a edificação e a unidade da Igreja Adventista do Sétimo Dia.
+        \item Cremos que o uso de fontes literárias e assistentes por Ellen White encontra paralelos em escritos da própria Bíblia.
+    \end{enumerate}
+    \vspace{0.4em}
+    \textbf{10 Negações Oficiais:}
+    \begin{enumerate}[label=\arabic*., leftmargin=1.4em, itemsep=0.1em, topsep=0.15em]
+        \item Não cremos que a qualidade ou o grau de inspiração de Ellen White seja diferente do das Escrituras.
+        \item Não cremos que os escritos de Ellen White sejam uma adição ao cânon das Sagradas Escrituras.
+        \item Não cremos que seus escritos funcionem como o fundamento e a autoridade final da fé cristã, como fazem as Escrituras.
+        \item Não cremos que os escritos de Ellen White devam ser usados como a base de formulação de doutrinas.
+        \item Não cremos que o estudo de seus escritos possa ser usado para substituir o estudo diligente das Escrituras.
+        \item Não cremos que as Escrituras só possam ser compreendidas através dos escritos de Ellen White.
+        \item Não cremos que os escritos de Ellen White esgotem o significado das Escrituras.
+        \item Não cremos que seus escritos sejam essenciais para a proclamação das verdades bíblicas à sociedade em geral.
+        \item Não cremos que seus escritos sejam mero produto de piedade cristã humana.
+        \item Não cremos que o uso de fontes literárias e assistentes negue a inspiração divina de seus escritos.
+    \end{enumerate}
+    \end{officialquote}
+
+    \item \textbf{Ellen White é Teste de Salvação ou de Comunhão (Membresia)?}
+    \begin{itemize}
+        \item \textbf{A Resolução Histórica dos Pioneiros (1870):} O pastor Tiago White e os líderes pioneiros declararam expressamente:
+        \begin{officialquote}
+        \small
+        ``Não fazemos de uma crença nas visões de Ellen G. White um teste de comunhão para membros da igreja... A Bíblia é a nossa única regra de fé e disciplina.''\\
+        --- \textit{Review and Herald}, 1870.
+        \end{officialquote}
+        \item \textbf{Critérios do Manual da Igreja:} O batismo bíblico fundamenta-se na fé salvífica em Jesus Cristo, no arrependimento sincero e na aceitação das doutrinas ensinadas nas Escrituras. O indivíduo é batizado em nome da Trindade bíblica, e não em nome de profetas ou fundadores humanos. O reconhecimento do dom profético em Ellen White é fruto do crescimento espiritual e amadurecimento no estudo bíblico, e não uma imposição jurídica prévia para excluir novos convertidos.
+        \item \textbf{A Graça Salvadora em Cristo:} A salvação é obtida exclusivamente pela graça divina mediante a fé em Jesus Cristo (Efésios 2:8-9; Atos 4:12). Ninguém é salvo por ler os livros de Ellen White, tampouco condenado simplesmente por não conhecê-los. O dom profético é uma ferramenta providencial para advertir, instruir e consolar a igreja nas batalhas escatológicas, e não o passaporte para o Reino dos Céus.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{F. Questões Fundamentais: Autonomia Bíblica, Insights e Relevância Atual}
+Pontos objetivos que clarificam dúvidas práticas e pastorais sobre a relação do cristão com o dom profético:
+
+\begin{enumerate}
+    \item \textbf{Conseguimos Interpretar a Bíblia Sozinhos sem Ellen White?}
+    \begin{itemize}
+        \item \textbf{Sim, com certeza absoluta!} A Bíblia possui clareza intrínseca (\textit{perspicuidade}) e autoridade autointerpretativa (\textit{Scriptura sacra sui ipsius interpres}). Toda verdade salvífica pode ser compreendida por qualquer estudante sincero conduzido pelo Espírito Santo, sem depender de nenhuma chave hermenêutica externa ou intermediário humano.
+        \item \textbf{O que a própria Ellen White escreveu a esse respeito:}
+        \begin{biblequote}
+        ``Se vocês tivessem feito da Palavra de Deus o seu estudo, com o desejo de atingir o padrão bíblico e alcançar a perfeição cristã, não teriam necessitado dos Testemunhos. É porque vocês têm negligenciado o Livro inspirado por Deus que Ele procurou alcançá-los com testemunhos simples e diretos, chamando a atenção para as palavras da inspiração que vocês deixaram de obedecer...''\\
+        --- \textit{Testemunhos para a Igreja}, vol. 5, p. 665.
+        \end{biblequote}
+        \begin{biblequote}
+        ``Os testemunhos não têm a intenção de comunicar nova luz, mas de impressionar vividamente o coração com as verdades da inspiração já reveladas... A Palavra de Deus é suficiente para iluminar a mente mais obscurecida e pode ser compreendida por todos os que desejam compreendê-la.''\\
+        --- \textit{Testemunhos para a Igreja}, vol. 5, p. 665.
+        \end{biblequote}
+        \item \textbf{A Analogia Prática:} A Bíblia Sagrada é o mapa rodoviário completo e a bússola confiável. Os escritos de Ellen White funcionam como uma lupa e placas na estrada que clamam ao motorista desatento: \textit{``Olhe para o mapa! Não se desvie do trajeto revelado na Palavra!''}.
+    \end{itemize}
+
+    \item \textbf{Como Ficam as Pessoas que Não Conhecem ou Não Estudam Ellen White?}
+    \begin{itemize}
+        \item O juízo de Deus é justo e individual, baseado na luz espiritual que cada ser humano recebeu e na fidelidade com que viveu segundo essa luz (Romanos 2:12-16; Tiago 4:17).
+        \item Milhões de fiéis ao longo da história viveram em comunhão genuína com Deus e ressuscitarão para a vida eterna sem jamais terem ouvido falar de Ellen White. A negligência deliberada de uma orientação de Deus traz empobrecimento espiritual, mas a ausência involuntária de conhecimento de seus escritos não anula a graça salvadora nem o selamento do Espírito Santo no coração fiel.
+    \end{itemize}
+
+    \item \textbf{Ellen White Ainda é Fundamental e Necessária no Século XXI?}
+    \textit{Por que seus escritos continuam indispensáveis para os dias de hoje?}
+    \begin{itemize}
+        \item \textbf{Medicina Preventiva e Estilo de Vida Saudável:} No século XXI, marcado por explosão de doenças crônicas, transtornos mentais epidêmicos e dependência medicamentosa, os princípios profiláticos dos ``oito remédios naturais'' (nutrição adequada, exercício físico, água pura, luz solar, temperança, ar fresco, repouso e confiança em Deus) anteciparam a medicina de estilo de vida moderna em mais de um século.
+        \item \textbf{Filosofia Educacional Integral:} Em seu clássico \textit{Educação}, ela propôs que a verdadeira pedagogia consiste no desenvolvimento harmônico das faculdades físicas, mentais e espirituais, preparando o indivíduo para ser ``um pensador e não mero refletor do pensamento de outrem'' --- uma resposta direta ao declínio crítico da era digital.
+        \item \textbf{Cosmovisão do Grande Conflito:} Fornece lentes teológicas para compreender as tensões geopolíticas, a degradação ética e as crises socioeconômicas mundiais como expressões de uma guerra cósmica entre o bem e o mal, protegendo o cristão do desespero e do ceticismo.
+        \item \textbf{Equilíbrio Contra Extremos Teológicos:} Seus escritos desmontam simultaneamente o secularismo liberal (que dilui a lei divina) e o farisaísmo legalista (que confia na própria justiça e destrói o amor cristão).
+    \end{itemize}
+
+    \item \textbf{O Que Ellen White Declarou Sobre Si Mesma?}
+    \begin{itemize}
+        \item \textbf{A Recusa de Títulos Honoríficos:}
+        \begin{biblequote}
+        ``Em minha juventude foi-me perguntado muitas vezes: 'És profetisa?' Sempre respondi: 'Sou a mensageira do Senhor'... Minha obra abrange muito mais do que esse termo significa. Considero-me uma mensageira a quem o Senhor confiou mensagens para o Seu povo.''\\
+        --- \textit{Mensagens Escolhidas}, vol. 1, p. 32.
+        \end{biblequote}
+        \item \textbf{A Bíblia Acima de Qualquer Visão:}
+        \begin{biblequote}
+        ``Recomendo-vos, caro leitor, a Palavra de Deus como a regra de vossa fé e prática. Por essa Palavra seremos julgados. Nela Deus prometeu dar visões nos 'últimos dias'; não para uma nova regra de fé, mas para conforto do Seu povo, e para corrigir os que se desviam da verdade bíblica.''\\
+        --- \textit{Primeiros Escritos}, p. 78.
+        \end{biblequote}
+    \end{itemize}
+
+    \item \textbf{O Que Ellen White Declarou Sobre Cristãos de Outras Denominações?}
+    Ellen White combateu com firmeza qualquer atitude de presunção sectária ou superioridade espiritual:
+    \begin{biblequote}
+    ``Deus tem filhos sinceros e devotos em todas as igrejas, e em verdade a maioria dos verdadeiros seguidores de Cristo acham-se atualmente em outras comunhões que não a dos observadores do sábado do sétimo dia.''\\
+    --- \textit{O Grande Conflito}, p. 449; \textit{Evangelismo}, p. 234.
+    \end{biblequote}
+    \begin{biblequote}
+    ``Entre os católicos há muitos que são cristãos da mais alta consciência e que andam em toda a luz que lhes brilha, e Deus operará em seu favor.''\\
+    --- \textit{Testemunhos para a Igreja}, vol. 9, p. 243.
+    \end{biblequote}
+    Para ela, a missão da igreja remanescente não é arrogar para si o monopólio da salvação, mas sim proclamar a mensagem de restauração bíblica e amor com humildade, cooperando para que todos os discípulos fiéis de Jesus estejam preparados para o Seu retorno.
+\end{enumerate}
+
+\clearpage
+\enlargethispage{2\baselineskip}
+\subsection*{6. O Grande Comparativo: A Revelação em Outras Denominações}
+Como outras denominações e tradições religiosas lidam com a autoridade e as manifestações de revelação?
+
+\vspace{0.4em}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\hsize=0.23\hsize}Y | >{\hsize=0.34\hsize}Y | >{\hsize=0.43\hsize}Y@{}}
+\toprule
+\textbf{\color{primary}DENOMINAÇÃO} & \textbf{\color{primary}FONTE DE AUTORIDADE} & \textbf{\color{primary}O PROFETA / A REVELAÇÃO} \\
+\midrule
+\textbf{Adventista do 7º Dia} & Bíblia Sagrada (\textit{Sola Scriptura}) & Ellen White é ``luz menor''. Subordinada e testada integralmente pela Bíblia. \\
+\midrule
+\textbf{Católica Apost. Rom.} & Bíblia + Tradição + Magistério (Compêndio/Catecismo Oficial) & Tradição e Dogmas papais têm a mesma autoridade normativa que a Bíblia. \\
+\midrule
+\textbf{Mórmons (SUD)} & Bíblia + Livro de Mórmon + D\&C + Pérola de Grande Valor & Joseph Smith e o Profeta Vivo atual têm autoridade de revelação canônica aberta. \\
+\midrule
+\textbf{Espiritismo Kardecista} & Obras Básicas de Allan Kardec (Mensagens de Espíritos por Médiuns) & ``Terceira Revelação'' dada por espíritos; corrige, amplia e supera a Bíblia. \\
+\midrule
+\textbf{Testemunhas de Jeová} & Bíblia (Tradução do Novo Mundo) subordinada à Torre de Vigia & O ``Corpo Governante'' é o canal terrestre único; interpretação sem autonomia pessoal. \\
+\midrule
+\textbf{Congregação Cristã no Brasil (CCB)} & Bíblia Sagrada + ``Palavra Revelada no Púlpito'' & Sem profeta canônico fundador; forte ênfase na profecia e inspiração direta na hora da pregação ou vida particular. \\
+\midrule
+\textbf{Batistas Tradicionais / Reformados} & Bíblia Sagrada (\textit{Sola Scriptura} Estrito) & Cessacionismo: creem que os profetas e visões cessaram ao se completar o cânon. \\
+\bottomrule
+\end{tabularx}
+\vspace{0.4em}
+
+\subsubsection*{A. Igreja Católica Apostólica Romana}
+No catolicismo, a doutrina apoia-se em um tripé: Escritura, Tradição e Magistério.
+
+\begin{itemize}
+    \item \textbf{Documento Oficial --- Catecismo da Igreja Católica}\\
+    \textit{(o compêndio oficial de capa dourada/amarela):}
+    \begin{officialquote}
+    \small
+    \textbf{Parágrafo 82:} ``Daí resulta que a Igreja, a quem foi confiada a transmissão e a interpretação da Revelação, 'não tira só da Sagrada Escritura a sua certeza sobre tudo o que foi revelado. Por isso, ambas devem ser aceitas e veneradas com igual sentimento de piedade e reverência'.''\\[0.3em]
+    \textbf{Parágrafo 85:} ``O ofício de interpretar autenticamente a palavra de Deus escrita ou transmitida foi confiado unicamente ao Magistério vivo da Igreja...''
+    \end{officialquote}
+
+    \item \textbf{O contraste:} No catolicismo, tradições que surgiram séculos depois dos apóstolos (como a infalibilidade papal e dogmas marianos) passam a ter autoridade igual ou superior ao texto bíblico.
+\end{itemize}
+
+\subsubsection*{B. A Igreja de Jesus Cristo dos Santos dos Últimos Dias (Mórmons)}
+Fundada por Joseph Smith em 1830 nos EUA. Eles defendem que a Bíblia foi corrompida e precisava de um novo testamento em placas de ouro.
+
+\begin{itemize}
+    \item \textbf{Documentos Oficiais --- Regras de Fé e Doutrina e Convênios:}
+    \begin{officialquote}
+    \small
+    \textbf{Regras de Fé, Artigo 8:} ``Cremos ser a Bíblia a palavra de Deus, desde que esteja corretamente traduzida; cremos também ser o Livro de Mórmon a palavra de Deus.''\\[0.3em]
+    \textbf{Doutrina e Convênios 21:4-5:} ``Portanto vós, a igreja, dareis ouvidos a todas as suas palavras [do profeta Joseph Smith] [...] Pois suas palavras recebereis como de minha própria boca...''
+    \end{officialquote}
+
+    \item \textbf{O contraste:} Eles adicionaram livros ao cânon bíblico. Se houver divergência, as novas escrituras e o presidente vivo (``profeta atual'') têm a palavra final.
+\end{itemize}
+
+\pagebreak
+\enlargethispage{2\baselineskip}
+\subsubsection*{C. Espiritismo (Codificação Kardecista)}
+Iniciado por Allan Kardec na França (1857), substitui os profetas bíblicos por médiuns que consultam espíritos dos mortos.
+
+\begin{itemize}
+    \item \textbf{Documento Oficial --- Allan Kardec, \textit{O Evangelho segundo o Espiritismo}:}
+    \begin{officialquote}
+    \small
+    \textbf{Capítulo 1, Itens 6-7:} ``Moisés abriu o caminho; Jesus continuou a obra; o Espiritismo a rematará [...] O Espiritismo é a terceira revelação da lei de Deus...''
+    \end{officialquote}
+
+    \item \textbf{O contraste:} A Bíblia condena terminantemente a comunicação com os mortos (Deuteronômio 18:10-12; Eclesiastes 9:5-6; Isaías 8:19). O espiritismo coloca mensagens mediúnicas como corretivas em relação ao texto bíblico.
+\end{itemize}
+
+\subsubsection*{D. Testemunhas de Jeová (Sociedade Torre de Vigia)}
+Não chamam seus líderes de ``profetas individuais'', mas consideram o Corpo Governante como a única liderança guiada espiritualmente.
+
+\begin{itemize}
+    \item \textbf{Publicações Oficiais (\textit{A Sentinela}):}
+    \begin{officialquote}
+    \small
+    ``Todos nós precisamos de ajuda para entender a Bíblia, e não podemos encontrar a orientação bíblica que precisamos fora do canal do 'escravo fiel e discreto''' (\textit{A Sentinela}, 15 de fevereiro de 1981, p. 19).
+    \end{officialquote}
+
+    \item \textbf{O contraste:} Nenhuma interpretação bíblica pessoal é permitida se discordar da sede de Warwick; quando a liderança muda de ideia, isso é rotulado de ``nova luz''.
+\end{itemize}
+
+\subsubsection*{E. Congregação Cristã no Brasil (CCB)}
+Fundada por Louis Francescon em 1910, a CCB não possui uma figura fundadora profética cujos livros sejam lidos no culto (como Ellen White ou Joseph Smith). No entanto, possui uma visão singular da manifestação do Espírito:
+
+\begin{itemize}
+    \item \textbf{A Prática da Revelação:} O pregador não prepara sermões antecipadamente nem estuda formalmente teologia; sobe ao púlpito confiando que o Espírito Santo abrirá a Bíblia na página exata e colocará as palavras em sua boca no instante (``a Palavra revelada na hora''). Além disso, os membros frequentemente recorrem ou confiam em orações com revelações e profecias particulares para tomar decisões de vida (casamento, compra de bens, mudanças de cidade).
+
+    \item \textbf{O contraste bíblico:} A Bíblia incentiva o estudo prévio, a dedicação e o preparo diligente da pregação (2 Timóteo 2:15; Esdras 7:10). Rejeita o uso de ``profecias para guiar a vida secular cotidiana'' como substituto da sabedoria prática e da oração pessoal.
+\end{itemize}
+
+\subsubsection*{F. Batistas Tradicionais e Teologia Reformada}
+As igrejas batistas históricas sustentam firmemente o princípio do \textit{Sola Scriptura}, mas adotam formalmente o Cessacionismo:
+
+\begin{itemize}
+    \item \textbf{A Posição Oficial:} Ensinam que dons miraculosos e revelatórios (como o dom de profecia e visões) existiram exclusivamente para a era apostólica, com o objetivo de autenticar os apóstolos e fundar a Igreja. Uma vez completado o cânon do Novo Testamento, o dom profético teria cessado por completo. Logo, qualquer alegação de dom profético contemporâneo é rejeitada sumariamente.
+
+    \textit{(Nota: Alguns Batistas da Renovação Espiritual/Carismáticos admitem manifestações do dom com base em 1 Coríntios 14, mas estritamente para encorajamento da congregação local, sem qualquer peso doutrinário).}
+
+    \item \textbf{O contraste:} A Bíblia não ensina que o dom de profecia morreria com os doze apóstolos; pelo contrário, Efésios 4:11-13 estende os dons ``até que todos cheguemos à unidade da fé'' e Apocalipse 12:17 mostra o dom ativo nos últimos instantes da história humana.
+\end{itemize}
+
+\clearpage
+\section*{Fontes e Referências Oficiais Consultadas}
+\addcontentsline{toc}{section}{Fontes e Referências Oficiais Consultadas}
+\small
+\noindent\textit{Fontes documentais, teológicas e oficiais organizadas para verificação acadêmica e fundamentação segura diante de qualquer interlocutor.}
+
+\vspace{0.8em}
+\subsection*{1. Fontes Oficiais Adventistas (Doutrina e Posição da Igreja)}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{Crença Fundamental nº 18 da IASD (``O Dom de Profecia''):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Onde encontrar:} Portal oficial da Associação Geral (\url{https://www.adventist.org/beliefs/}) e portal da Divisão Sul-Americana (\url{https://www.adventistas.org/pt/institucional/crencas/}).
+        \item \textit{O que diz:} O documento oficial da denominação declara textualmente: \textit{``A Bíblia é o padrão pelo qual todo ensino e experiência devem ser testados''}, estabelecendo que os escritos de Ellen White são autorizados para conforto, orientação, instrução e correção, de forma subordinada às Escrituras.
+    \end{itemize}
+
+    \item \textbf{Declaração Oficial: ``A Posição da IASD em Relação aos Escritos de Ellen G. White'':}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Onde encontrar:} Votada no Concílio Anual da Associação Geral em 1982. Disponível no portal do \textit{Ellen G. White Estate} (\url{https://whiteestate.org/legacy/issues-scripsda-html/}) e no \textit{Centro de Pesquisas Ellen G. White Brasil} (\url{https://centrowhite.org.br}).
+        \item \textit{O que diz:} Documento com 10 afirmações e 10 negações oficiais que proíbe explicitamente tratar os livros de Ellen White como acréscimo ao cânon bíblico ou fonte primária para fundamentação doutrinária.
+    \end{itemize}
+
+    \item \textbf{Citação da ``Luz Menor'':}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Fonte primária:} Periódico \textit{The Review and Herald}, 20 de janeiro de 1903, parágrafo 9.
+        \item \textit{Livro publicado:} \textit{O Colportor-Evangelista}, p. 125, capítulo ``Guiando para a Luz Maior''. Disponível no arquivo digital oficial do White Estate (\url{https://egwwritings.org}).
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.6em}
+\subsection*{2. Fontes da Exegese Bíblica e Original de Apocalipse 19:10}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{Biblical Research Institute (Instituto de Pesquisa Bíblica da Associação Geral - BRI):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documentos acadêmicos:} Monografia e artigo teológico \textit{``The Testimony of Jesus''} e a obra \textit{``The Gift of Prophecy''}, pelo Dr. Gerhard Pfandl (diretor associado do BRI).
+        \item \textit{Onde acessar:} Biblioteca digital do BRI (\url{https://adventistbiblicalresearch.org}).
+    \end{itemize}
+
+    \item \textbf{A Gramática do Original Grego (\textit{martyria Iēsou}):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Explicação do Genitivo Subjetivo:} Comentário exegético \textit{Revelation of Jesus Christ} (Andrews University Press), pelo Dr. Ranko Stefanovic, e o \textit{Seventh-day Adventist Bible Commentary} (SDABC), vol. 7, pp. 876-877. Demonstram que a construção gramatical de Apocalipse 1:1-2 e 19:10 denota a mensagem que tem Cristo como fonte de origem (genitivo subjetivo), e não apenas o crente falando a respeito d'Ele.
+    \end{itemize}
+
+    \item \textbf{O Paralelo de Apocalipse 19:10 com 22:8-9 Reconhecido por Eruditos Não Adventistas:}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Theological Dictionary of the New Testament (TDNT):} O erudito luterano Hermann Strathmann (em \textit{Theological Dictionary of the New Testament}, editado por Gerhard Kittel, Vol. IV, pp. 500-501) afirma explicitamente que, em virtude do texto paralelo de Apocalipse 22:9, os ``irmãos que têm o testemunho de Jesus'' não são os crentes em geral, mas especificamente os profetas, e que ter o testemunho de Jesus equivale a possuir o dom profético.
+    \end{itemize}
+
+    \item \textbf{A Expressão ``Espírito de Profecia'' no Hebraico/Aramaico (\textit{Ruach Ha-Nevu'ah}):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{F. F. Bruce (renomado teólogo e comentarista evangélico):} Na obra \textit{The Time Is at Hand} (p. 259), Bruce explica que a expressão ``Espírito de Profecia'' era corrente no judaísmo pós-bíblico e nos Targuns aramaicos (como o Targum de Jônatas sobre Isaías 61:1) como a fórmula técnica padrão para se referir ao Espírito Santo inspirando os profetas de Deus.
+    \end{itemize}
+\end{itemize}
+
+\pagebreak
+\subsection*{3. Fontes sobre Ellen White (Ciência e Polêmicas)}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{Tabaco (1864 vs. 1964):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Ellen White:} \textit{Spiritual Gifts}, vol. 4a, p. 128 (1864).
+        \item \textit{Ciência Médica:} \textit{Smoking and Health: Report of the Advisory Committee to the Surgeon General of the Public Health Service} (Dr. Luther L. Terry, 11 de janeiro de 1964, Documento Oficial do Governo dos EUA).
+    \end{itemize}
+
+    \item \textbf{Epigenética e Influência Pré-Natal (1905):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Ellen White:} \textit{A Ciência do Bom Viver} (\textit{The Ministry of Healing}), 1905, pp. 372-373.
+    \end{itemize}
+
+    \item \textbf{Respostas às Polêmicas Históricas (Amalgamação e Porta Fechada):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Obra de referência:} \textit{Ellen G. White and Her Critics}, por Francis D. Nichol (Review and Herald Publishing Association, 1951), com análise documental exaustiva dos manuscritos originais de 1844 a 1864 e atas dos pioneiros.
+    \end{itemize}
+
+    \item \textbf{Uso de Fontes Literárias (Pesquisa Veltman):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Investigação Oficial da Associação Geral:} Pesquisa exaustiva de oito anos conduzida pelo Dr. Fred Veltman (Universidade Andrews), encomendada formalmente pela Associação Geral. O relatório oficial foi publicado na revista acadêmica \textit{Ministry Magazine} (edições de outubro e dezembro de 1990) sob o título \textit{``The Desire of Ages Project: The Conclusions''}, demonstrando absoluta transparência institucional quanto ao uso legítimo de fontes históricas por escritores bíblicos e contemporâneos.
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.6em}
+\subsection*{4. Fontes Oficiais das Outras Tradições Religiosas}
+\noindent\textit{Para demonstrar a comparação sem preconceitos e usando a documentação primária da própria denominação:}
+\vspace{0.3em}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{Igreja Católica Apostólica Romana (Tradição e Escritura no mesmo nível):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documento Oficial:} \textit{Catecismo da Igreja Católica} (Edição Típica Vaticana).
+        \item \textit{Onde consultar:} Biblioteca oficial do Vaticano em português (\url{https://www.vatican.va/archive/cathechism_po/index_new/p1s1c2_50-141_po.html}).
+        \item \textit{Trechos de referência:} Parágrafo 82 (a Igreja \textit{``não tira só da Sagrada Escritura a sua certeza [...] ambas devem ser aceitas e veneradas com igual sentimento de piedade e reverência''}) e Parágrafo 85 (autoridade exclusiva de interpretação pertencente ao Magistério).
+    \end{itemize}
+
+    \item \textbf{Mórmons (A Igreja de Jesus Cristo dos Santos dos Últimos Dias):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documentos Oficiais:} \textit{As Regras de Fé} (Artigo 8) e \textit{Doutrina e Convênios} (Seção 21, versículos 4-5).
+        \item \textit{Onde consultar:} Biblioteca do Evangelho no site oficial da denominação (\url{https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/21?lang=por}).
+    \end{itemize}
+
+    \item \textbf{Espiritismo Kardecista:}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documento Oficial:} Allan Kardec, \textit{O Evangelho segundo o Espiritismo} (1864), Capítulo 1 (``Eu não vim destruir a lei''), itens 6 a 8.
+        \item \textit{Onde consultar:} Portal da Federação Espírita Brasileira (\url{https://febnet.org.br}).
+    \end{itemize}
+
+    \item \textbf{Testemunhas de Jeová (Sociedade Torre de Vigia):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documento Oficial:} Revista \textit{A Sentinela} (\textit{The Watchtower}), 15 de fevereiro de 1981, página 19 (artigo ``Temos de ser guiados pela Palavra de Deus'').
+        \item \textit{Onde consultar:} Biblioteca Oficial On-line da Torre de Vigia (\url{https://wol.jw.org}).
+    \end{itemize}
+
+    \item \textbf{Batistas Tradicionais e Teologia Reformada (Cessacionismo):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.15em]
+        \item \textit{Documentos Oficiais:} \textit{Declaração Doutrinária da Convenção Batista Brasileira} (CBB), Artigo I (``As Escrituras Sagradas''), e a histórica \textit{Confissão de Fé Batista de Londres de 1689}, Capítulo 1, Parágrafo 1, afirmando a cessação formal de revelações proféticas diretas após a conclusão do cânon.
+    \end{itemize}
+\end{itemize}
+
+\end{document}
